@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es" data-letra="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dicho y hecho</title>
+  <meta name="description" content="Refranes de toda la vida. Elija cómo termina cada uno, a su ritmo.">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="icons/png/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1F3A5F">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Dicho y hecho">
+  <link rel="preload" href="fonts/fraunces-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/atkinson-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <!-- INICIO -->
+    <section id="pantalla-inicio" class="pantalla pantalla-inicio" aria-labelledby="titulo-app">
+      <div class="inicio-centro">
+        <svg class="medallon medallon-grande" viewBox="14 14 92 92" aria-hidden="true">
+          <path class="mitad mitad-dicho" d="M56 20 A40 40 0 0 0 56 100 Z"/>
+          <path class="mitad mitad-hecho" d="M64 20 A40 40 0 0 1 64 100 Z"/>
+        </svg>
+        <h1 id="titulo-app" class="titulo-app" tabindex="-1">Dicho <span>y hecho</span></h1>
+        <p class="lema">Refranes de toda la vida. Elija cómo termina cada uno, a su ritmo.</p>
+      </div>
+      <div class="acciones">
+        <button type="button" class="boton boton-principal" id="btn-empezar" disabled>Empezar</button>
+        <button type="button" class="boton-discreto" id="btn-ajustes">Ajustes</button>
+      </div>
+      <p class="aviso-carga" id="aviso-carga" role="status"></p>
+    </section>
+
+    <!-- JUEGO -->
+    <section id="pantalla-juego" class="pantalla pantalla-juego" hidden aria-label="Refrán">
+      <header class="barra">
+        <button type="button" class="boton-discreto boton-salir" id="btn-salir">Inicio</button>
+        <ol class="puntos" id="puntos" aria-label=""></ol>
+        <span class="barra-hueco" aria-hidden="true"></span>
+      </header>
+
+      <div class="tarjeta">
+        <svg class="medallon medallon-juego" id="medallon-juego" viewBox="14 14 92 92" aria-hidden="true">
+          <path class="mitad mitad-dicho" d="M56 20 A40 40 0 0 0 56 100 Z"/>
+          <path class="mitad mitad-hecho" d="M64 20 A40 40 0 0 1 64 100 Z"/>
+        </svg>
+        <p class="indicacion" id="indicacion">Elija cómo termina el refrán.</p>
+        <h2 class="refran" id="refran" tabindex="-1"></h2>
+        <p class="significado" id="significado" hidden></p>
+      </div>
+
+      <div class="zona-opciones" id="zona-opciones" role="group" aria-labelledby="indicacion"></div>
+
+      <div class="zona-seguir" id="zona-seguir" hidden>
+        <button type="button" class="boton boton-principal" id="btn-seguir">Seguir</button>
+      </div>
+
+      <p class="solo-lector" id="anuncio" aria-live="polite"></p>
+    </section>
+
+    <!-- CIERRE -->
+    <section id="pantalla-cierre" class="pantalla pantalla-cierre" hidden aria-labelledby="titulo-cierre">
+      <svg class="medallon medallon-cierre unido" viewBox="14 14 92 92" aria-hidden="true">
+        <path class="mitad mitad-dicho" d="M56 20 A40 40 0 0 0 56 100 Z"/>
+        <path class="mitad mitad-hecho" d="M64 20 A40 40 0 0 1 64 100 Z"/>
+      </svg>
+      <h1 class="titulo-cierre" id="titulo-cierre" tabindex="-1">Hecho.</h1>
+      <p class="subtitulo">Estos son los refranes de hoy:</p>
+      <ol class="lista-refranes" id="lista-refranes"></ol>
+      <div class="acciones">
+        <button type="button" class="boton boton-principal" id="btn-otra">Otra partida</button>
+        <button type="button" class="boton boton-secundario" id="btn-volver">Volver al inicio</button>
+      </div>
+    </section>
+
+    <!-- AJUSTES -->
+    <section id="pantalla-ajustes" class="pantalla pantalla-ajustes" hidden aria-labelledby="titulo-ajustes">
+      <h1 class="titulo-ajustes" id="titulo-ajustes" tabindex="-1">Ajustes</h1>
+
+      <div class="ajuste" role="group" aria-labelledby="et-opciones">
+        <p class="ajuste-titulo" id="et-opciones">Número de opciones</p>
+        <div class="selector" data-ajuste="opciones">
+          <button type="button" class="opcion-ajuste" data-valor="2">Dos</button>
+          <button type="button" class="opcion-ajuste" data-valor="3">Tres</button>
+        </div>
+      </div>
+
+      <div class="ajuste" role="group" aria-labelledby="et-letra">
+        <p class="ajuste-titulo" id="et-letra">Tamaño de letra</p>
+        <div class="selector selector-tres" data-ajuste="letra">
+          <button type="button" class="opcion-ajuste letra-normal" data-valor="normal">Normal</button>
+          <button type="button" class="opcion-ajuste letra-grande" data-valor="grande">Grande</button>
+          <button type="button" class="opcion-ajuste letra-muy-grande" data-valor="muy-grande">Muy grande</button>
+        </div>
+      </div>
+
+      <div class="ajuste" role="group" aria-labelledby="et-voz" id="ajuste-voz" hidden>
+        <p class="ajuste-titulo" id="et-voz">Leer en voz alta</p>
+        <div class="selector" data-ajuste="voz">
+          <button type="button" class="opcion-ajuste" data-valor="si">Sí</button>
+          <button type="button" class="opcion-ajuste" data-valor="no">No</button>
+        </div>
+      </div>
+
+      <div class="ajuste" role="group" aria-labelledby="et-significado">
+        <p class="ajuste-titulo" id="et-significado">Mostrar el significado</p>
+        <div class="selector" data-ajuste="significado">
+          <button type="button" class="opcion-ajuste" data-valor="si">Sí</button>
+          <button type="button" class="opcion-ajuste" data-valor="no">No</button>
+        </div>
+      </div>
+
+      <div class="ajuste" role="group" aria-labelledby="et-sonido">
+        <p class="ajuste-titulo" id="et-sonido">Sonido suave al completar</p>
+        <div class="selector" data-ajuste="sonido">
+          <button type="button" class="opcion-ajuste" data-valor="si">Sí</button>
+          <button type="button" class="opcion-ajuste" data-valor="no">No</button>
+        </div>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="boton boton-principal" id="btn-ajustes-volver">Volver</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

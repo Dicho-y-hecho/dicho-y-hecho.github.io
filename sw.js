@@ -1,6 +1,6 @@
 /* Service worker de Dicho y hecho.
    Cambie VERSION cuando modifique archivos para que todos los dispositivos reciban la nueva versión. */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'dicho-y-hecho-' + VERSION;
 
 const RECURSOS = [

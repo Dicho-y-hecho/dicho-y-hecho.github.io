@@ -25,6 +25,7 @@ Sugerencia: `theme_color` `#1F3A5F`, `background_color` `#F7F3EC`.
 | `png/icon-maskable-192.png`, `png/icon-maskable-512.png` | Iconos PWA (`purpose: maskable`) |
 | `png/apple-touch-icon.png` | 180×180 para iOS (iOS redondea las esquinas solo) |
 | `png/favicon-16.png`, `png/favicon-32.png` | Favicons PNG |
+| `og-image.png` | Tarjeta de 1200×630 que aparece al compartir el enlace (WhatsApp, redes, etc.) |
 
 ## Instrucciones para Claude Code
 
